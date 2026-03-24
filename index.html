@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedad Kruho | Portfolio</title>
+  <meta name="description" content="Portfolio of Vedad Kruho - Computer Science Engineer and Electrical Engineering Minor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2e;
+      --accent: #6c63ff;
+      --accent-hover: #857dff;
+      --text-primary: #e8e8f0;
+      --text-secondary: #8888a8;
+      --container: 1120px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 999px;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: radial-gradient(circle at 0% 0%, rgba(108, 99, 255, 0.11), transparent 45%),
+                  radial-gradient(circle at 100% 0%, rgba(108, 99, 255, 0.08), transparent 35%),
+                  var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--container), 92vw);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 92px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      margin: 0;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+      background: linear-gradient(120deg, #ffffff 0%, #c5c2ff 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 78px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(10, 10, 15, 0.78);
+    }
+
+    .top-nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.07rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      padding: 8px 10px;
+      border: 1px solid rgba(108, 99, 255, 0.35);
+      border-radius: 10px;
+      background: rgba(108, 99, 255, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .hero {
+      padding-top: 74px;
+    }
+
+    .hero-wrap {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.6rem, 4vw, 3rem);
+      background: linear-gradient(150deg, rgba(108, 99, 255, 0.08), rgba(17, 17, 24, 0.9));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 3vw, 2.5rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .profile-wrap {
+      flex: 0 0 auto;
+      width: clamp(160px, 20vw, 250px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 5px;
+      background: radial-gradient(circle at 50% 50%, rgba(133, 125, 255, 0.6), rgba(108, 99, 255, 0.13) 62%, transparent 75%);
+      box-shadow: 0 0 28px rgba(108, 99, 255, 0.32);
+    }
+
+    .profile-wrap img {
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 3px solid rgba(108, 99, 255, 0.4);
+      background: #0d0d14;
+    }
+
+    .hero-content h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+    }
+
+    .hero-title {
+      margin: 12px 0 0;
+      color: #c7c7dd;
+      font-weight: 500;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+    }
+
+    .hero-bio {
+      margin: 18px 0 0;
+      color: var(--text-secondary);
+      max-width: 66ch;
+    }
+
+    .hero-hobby {
+      margin: 12px 0 0;
+      font-style: italic;
+      color: #b0afd0;
+      font-size: 0.95rem;
+    }
+
+    .icon-links {
+      margin-top: 22px;
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      background: rgba(17, 17, 24, 0.86);
+      color: var(--text-primary);
+      padding: 0.52rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-link:hover,
+    .icon-link:focus-visible {
+      border-color: rgba(108, 99, 255, 0.55);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .icon-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .projects-grid {
+      margin-top: 28px;
+      display: grid;
+      gap: 1.45rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(1rem, 2vw, 1.6rem);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(108, 99, 255, 0.42);
+      background: #151521;
+    }
+
+    .project-head h3 {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.2vw, 1.35rem);
+    }
+
+    .project-tagline {
+      margin: 8px 0 0;
+      color: #c7c6e6;
+      font-size: 0.95rem;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .laptop {
+      border-radius: 14px;
+      border: 1px solid #2a2a3e;
+      background: linear-gradient(180deg, #1a1a26, #12121c);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .laptop-top {
+      height: 26px;
+      border-bottom: 1px solid #2a2a3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #1f1f2e, #171724);
+    }
+
+    .camera-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #333349;
+      box-shadow: 0 0 0 1px #2c2c3f;
+    }
+
+    .screen {
+      position: relative;
+      background: #0a0a0f;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .slides {
+      height: 100%;
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      flex: 0 0 100%;
+      background: #09090f;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 10, 15, 0.65);
+      color: #f4f4ff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      z-index: 2;
+    }
+
+    .carousel-btn:hover,
+    .carousel-btn:focus-visible {
+      background: rgba(108, 99, 255, 0.3);
+      border-color: rgba(108, 99, 255, 0.7);
+      outline: none;
+    }
+
+    .carousel-btn.prev {
+      left: 10px;
+    }
+
+    .carousel-btn.next {
+      right: 10px;
+    }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(10, 10, 15, 0.7);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .project-body {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .column-title {
+      margin: 0 0 8px;
+      font-size: 0.79rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #b4b3d2;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .stack-col {
+      border-left: 1px solid var(--border);
+      padding-left: 1.1rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.68rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(108, 99, 255, 0.6);
+      background: #6c63ff22;
+      color: #c8c5ff;
+      font-size: 0.8rem;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .project-links {
+      margin-top: 14px;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .project-btn {
+      border: 1px solid rgba(108, 99, 255, 0.64);
+      color: #cbc8ff;
+      background: transparent;
+      padding: 0.42rem 0.8rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-btn:hover,
+    .project-btn:focus-visible {
+      border-color: var(--accent-hover);
+      background: rgba(108, 99, 255, 0.15);
+      color: #f0f0ff;
+      outline: none;
+    }
+
+    .contact-box {
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #12121c, #101017);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.2rem, 2.2vw, 1.7rem);
+    }
+
+    .contact-line {
+      margin: 0;
+      color: #c5c5df;
+      font-size: 1rem;
+    }
+
+    .contact-items {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .icon-links {
+        justify-content: center;
+      }
+
+      .project-body {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-col {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 78px 0;
+      }
+
+      .top-nav-inner {
+        min-height: 62px;
+      }
+
+      .nav-links {
+        gap: 0.9rem;
+      }
+
+      .project-card {
+        border-radius: 14px;
+      }
+
+      .carousel-btn {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="#about" class="logo" aria-label="Go to About section">VK</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section hero" id="about">
+      <div class="container">
+        <div class="hero-wrap">
+          <div class="profile-wrap">
+            <img src="profile.jpg" alt="Portrait of Vedad Kruho" />
+          </div>
+
+          <div class="hero-content">
+            <h1>Vedad Kruho</h1>
+            <p class="hero-title">Computer Science Engineer · Electrical Engineering Minor</p>
+            <p class="hero-bio">
+              Highly motivated IT enthusiast with a focus on AI engineering, data engineering, backend development, and DevOps.
+              I approach problems from multiple perspectives and enjoy building systems that are scalable, maintainable, and meaningful.
+            </p>
+            <p class="hero-hobby">⚽ Weekend football referee</p>
+
+            <div class="icon-links" aria-label="Social links">
+              <a class="icon-link" href="https://github.com/vedo19" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.21 2.2.82a7.56 7.56 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+                GitHub
+              </a>
+              <a class="icon-link" href="https://www.linkedin.com/in/vedad-kruho-398b77288/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.5 8h4V24h-4V8zm7 0h3.8v2.2h.1c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.09V24h-4v-8.1c0-1.93-.03-4.41-2.69-4.41-2.69 0-3.1 2.1-3.1 4.27V24h-4V8z"></path></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <header class="project-head">
+              <h3>E-Government Microservice Platform</h3>
+              <p class="project-tagline">A full-stack microservice system for citizen-government digital services.</p>
+            </header>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="laptop carousel" data-carousel>
+              <div class="laptop-top"><span class="camera-dot" aria-hidden="true"></span></div>
+              <div class="screen">
+                <div class="slides">
+                  <img src="e-government-platform1.png" alt="E-Government platform screenshot 1" />
+                  <img src="e-government-platform2.png" alt="E-Government platform screenshot 2" />
+                  <img src="e-government-platform3.png" alt="E-Government platform screenshot 3" />
+                  <img src="e-government-platform4.png" alt="E-Government platform screenshot 4" />
+                </div>
+                <button class="carousel-btn prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+                <button class="carousel-btn next" type="button" aria-label="Next screenshot">&#10095;</button>
+                <div class="dots" aria-label="Carousel navigation"></div>
+              </div>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="project-body">
+              <div>
+                <h4 class="column-title">Project Overview</h4>
+                <p class="overview-text">
+                  A full-stack e-government platform enabling citizens to digitally apply for permits, request official documents
+                  (birth certificates, national ID, marriage and death certificates, driving licences), file complaints, and track
+                  their request status all from a single online portal. Citizens register and manage their own accounts. Once a
+                  request is submitted, an Admin reviews and assigns a responsible Officer. The Officer processes the request by
+                  approving or rejecting it, and the citizen is notified of the outcome at every stage. The system is built on a
+                  microservice architecture with four independent services: Auth, Citizen, Request, and Document. Each service owns
+                  its database, runs in its own Docker container, and exposes a REST API. All communication flows through a central
+                  API Gateway using HTTP and JWT-secured tokens. Future roadmap includes CI/CD with GitHub Actions, Kubernetes
+                  deployment manifests, and monitoring with Prometheus and Grafana.
+                </p>
+              </div>
+
+              <div class="stack-col">
+                <h4 class="column-title">Stack Overview</h4>
+                <div class="badges">
+                  <span class="badge">ASP.NET Core 10</span><span class="badge">PostgreSQL</span><span class="badge">Entity Framework Core</span>
+                  <span class="badge">React 19</span><span class="badge">Vite 7</span><span class="badge">React Router</span>
+                  <span class="badge">API Gateway</span><span class="badge">Docker</span><span class="badge">JWT Auth</span>
+                  <span class="badge">REST API</span><span class="badge">Microservices</span><span class="badge">Kubernetes (planned)</span>
+                  <span class="badge">GitHub Actions (planned)</span><span class="badge">Prometheus (planned)</span><span class="badge">Grafana (planned)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="project-links">
+              <a class="project-btn" href="https://github.com/vedo19/egovernment-platform-demo-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="project-btn" href="https://github.com/vedo19/egovernment-platform-demo-public/blob/main/docs/TECHNICAL_ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Technical Architecture</a>
+              <a class="project-btn" href="https://github.com/vedo19/egovernment-platform-demo-public/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">User Guide</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <header class="project-head">
+              <h3>MindGarden</h3>
+              <p class="project-tagline">AI-powered mental wellness platform with gamified daily check-ins.</p>
+            </header>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="laptop carousel" data-carousel>
+              <div class="laptop-top"><span class="camera-dot" aria-hidden="true"></span></div>
+              <div class="screen">
+                <div class="slides">
+                  <img src="mind_garden_1.png" alt="MindGarden screenshot 1" />
+                  <img src="mind_garden_2.png" alt="MindGarden screenshot 2" />
+                  <img src="mind_garden_3.png" alt="MindGarden screenshot 3" />
+                </div>
+                <button class="carousel-btn prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+                <button class="carousel-btn next" type="button" aria-label="Next screenshot">&#10095;</button>
+                <div class="dots" aria-label="Carousel navigation"></div>
+              </div>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="project-body">
+              <div>
+                <h4 class="column-title">Project Overview</h4>
+                <p class="overview-text">
+                  MindGarden is a mental wellness platform built to make daily self-care engaging and sustainable. Users create an
+                  account and complete daily mental health check-ins, earning wellness points after each session. Those points feed
+                  into a growing Bonsai tree, a visual, living metaphor for personal progress. The platform rewards consistency
+                  through achievements and streaks, providing dopamine-driven motivation to keep showing up. Users can explore their
+                  mood history across days, gaining awareness of emotional patterns over time. At the core is an AI-powered chatbot,
+                  integrated via the OpenAI API, that offers supportive conversation and guidance for mental health questions,
+                  available whenever the user needs it.
+                </p>
+              </div>
+
+              <div class="stack-col">
+                <h4 class="column-title">Stack Overview</h4>
+                <div class="badges">
+                  <span class="badge">Next.js</span><span class="badge">TypeScript</span><span class="badge">Tailwind CSS</span>
+                  <span class="badge">NextAuth.js</span><span class="badge">Express.js</span><span class="badge">PostgreSQL</span>
+                  <span class="badge">TypeORM</span><span class="badge">OpenAI API</span><span class="badge">REST API</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="project-links">
+              <a class="project-btn" href="https://github.com/vedo19/mind-garden" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <header class="project-head">
+              <h3>BloomTrack (Career Progression App)</h3>
+              <p class="project-tagline">A career tracking and employee-management platform for structured growth.</p>
+            </header>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="laptop carousel" data-carousel>
+              <div class="laptop-top"><span class="camera-dot" aria-hidden="true"></span></div>
+              <div class="screen">
+                <div class="slides">
+                  <img src="bloom1.png" alt="BloomTrack screenshot 1" />
+                  <img src="bloom2.png" alt="BloomTrack screenshot 2" />
+                  <img src="bloom3.png" alt="BloomTrack screenshot 3" />
+                </div>
+                <button class="carousel-btn prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+                <button class="carousel-btn next" type="button" aria-label="Next screenshot">&#10095;</button>
+                <div class="dots" aria-label="Carousel navigation"></div>
+              </div>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="project-body">
+              <div>
+                <h4 class="column-title">Project Overview</h4>
+                <p class="overview-text">
+                  BloomTrack is an internal career progression platform designed to bring clarity and structure to employee
+                  development. Employees receive an account via email invitation and immediately get a clear picture of their current
+                  position, active projects, and the full roadmap of career levels ahead of them. Each career level details the
+                  exact skills and experience required to advance, removing ambiguity from the growth process. A Knowledge section
+                  provides role-specific learning recommendations with curated documentation and defined learning outcomes. Employees
+                  can also track all projects they are currently contributing to. Admins have a dedicated panel to manage roles,
+                  permissions, employee records, and project assignments, giving management full visibility and control over the
+                  organisation's progression structure.
+                </p>
+              </div>
+
+              <div class="stack-col">
+                <h4 class="column-title">Stack Overview</h4>
+                <div class="badges">
+                  <span class="badge">Laravel 12</span><span class="badge">PHP</span><span class="badge">Angular 19</span>
+                  <span class="badge">TypeScript</span><span class="badge">PostgreSQL</span><span class="badge">Redis</span>
+                  <span class="badge">Eloquent ORM</span><span class="badge">Laravel Passport</span><span class="badge">Docker</span>
+                  <span class="badge">REST API</span><span class="badge">SPA</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="project-links">
+              <a class="project-btn" href="https://github.com/vedo19/bloomtrck-api" target="_blank" rel="noopener noreferrer">Backend</a>
+              <a class="project-btn" href="https://github.com/vedo19/bloomtrck-client" target="_blank" rel="noopener noreferrer">Frontend</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-box">
+          <p class="contact-line">Let's connect or collaborate.</p>
+          <div class="contact-items">
+            <a class="icon-link" href="mailto:vedad.kruho@gmail.com">vedad.kruho@gmail.com</a>
+            <a class="icon-link" href="https://github.com/vedo19" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="icon-link" href="https://www.linkedin.com/in/vedad-kruho-398b77288/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Vedad Kruho</footer>
+
+  <script>
+    (function () {
+      const carousels = document.querySelectorAll('[data-carousel]');
+
+      carousels.forEach((carousel) => {
+        const slides = carousel.querySelector('.slides');
+        const images = carousel.querySelectorAll('.slides img');
+        const prevBtn = carousel.querySelector('.prev');
+        const nextBtn = carousel.querySelector('.next');
+        const dotsWrap = carousel.querySelector('.dots');
+        let currentIndex = 0;
+
+        if (!slides || images.length === 0 || !prevBtn || !nextBtn || !dotsWrap) {
+          return;
+        }
+
+        const dots = Array.from(images).map((_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'dot';
+          dot.setAttribute('aria-label', 'Go to screenshot ' + (index + 1));
+          dot.addEventListener('click', () => {
+            currentIndex = index;
+            update();
+          });
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        function update() {
+          slides.style.transform = 'translateX(-' + currentIndex * 100 + '%)';
+          dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+          });
+        }
+
+        prevBtn.addEventListener('click', () => {
+          currentIndex = (currentIndex - 1 + images.length) % images.length;
+          update();
+        });
+
+        nextBtn.addEventListener('click', () => {
+          currentIndex = (currentIndex + 1) % images.length;
+          update();
+        });
+
+        update();
+      });
+    })();
+  </script>
+</body>
+</html>
